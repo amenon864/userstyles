@@ -1,0 +1,62 @@
+/* ==UserStyle==
+@name Hyperpipe Catppuccin OLED
+@namespace github.com/amenon864/userstyles/oled/styles/hyperpipe
+@homepageURL https://github.com/amenon864/userstyles/tree/mocha-oled/oled/styles/hyperpipe
+@version 2026.12.26.1
+@updateURL https://raw.githubusercontent.com/amenon864/userstyles/mocha-oled/oled/styles/hyperpipe/catppuccin.user.less
+@supportURL https://github.com/amenon864/userstyles/issues
+@description Soothing pastel theme for Hyperpipe
+@author Catppuccin
+@license MIT
+
+@preprocessor less
+@var select lightFlavor "Light Flavor" ["latte:Latte*", "frappe:Frappé", "macchiato:Macchiato", "mocha:Mocha"]
+@var select darkFlavor "Dark Flavor" ["latte:Latte", "frappe:Frappé", "macchiato:Macchiato", "mocha:Mocha*"]
+@var select accentColor "Accent" ["rosewater:Rosewater", "flamingo:Flamingo", "pink:Pink", "mauve:Mauve*", "red:Red", "maroon:Maroon", "peach:Peach", "yellow:Yellow", "green:Green", "teal:Teal", "blue:Blue", "sapphire:Sapphire", "sky:Sky", "lavender:Lavender", "subtext0:Gray"]
+==/UserStyle== */
+
+@import "https://raw.githubusercontent.com/amenon864/userstyles/mocha-oled/lib/std/v1.less?oled=87662220533e";
+
+@-moz-document domain("hyperpipe.surge.sh") {
+  body {
+    @media (prefers-color-scheme: light) {
+      #catppuccin(@lightFlavor);
+    }
+    @media (prefers-color-scheme: dark) {
+      #catppuccin(@darkFlavor);
+    }
+  }
+
+  body[data-theme^="light"] {
+    #catppuccin(@lightFlavor);
+  }
+
+  body[data-theme^="dark"],
+  body[data-theme^="black"],
+  body[data-theme^="dracula"],
+  body[data-theme^="nord"] {
+    #catppuccin(@darkFlavor);
+  }
+
+  #catppuccin(@flavor) {
+    #lib.palette();
+    #lib.defaults();
+
+    --color-foreground: @accent !important;
+    --color-background: @base !important;
+    --color-background-soft: @surface0 !important;
+    --color-background-mute: @surface1 !important;
+    --color-border: @surface0 !important;
+    --color-border-hover: @overlay0 !important;
+    --color-shadow: @crust !important;
+    --color-blur: fade(@mantle, 45%) !important;
+    --color-gradient: linear-gradient(
+      45deg,
+      @accent,
+      fade(@accent, 45%)
+    );
+    --color-scrollbar: @accent !important;
+    --color-heading: @text !important;
+    --color-text: @text !important;
+  }
+}
