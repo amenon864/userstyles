@@ -30,6 +30,7 @@
   "tasks": {
     "ci:generate": "deno run -A ./scripts/generate/main.ts",
     "ci:stylus-import": "deno run -A ./scripts/stylus-import/main.ts",
+    "ci:stylus-import-oled": "deno run -A ./scripts/stylus-import-oled/main.ts"
     "ci:sync-maintainers": "deno run -A ./scripts/sync-maintainers/main.ts",
     "ci:update-types": "deno run -A ./scripts/types/update-types.ts",
     "ci:bump": "deno run -A ./scripts/bump-version/main.ts",
