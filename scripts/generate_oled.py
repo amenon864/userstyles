@@ -50,7 +50,7 @@ def main():
     for path in sorted((ROOT / "styles").glob("*/catppuccin.user.less")):
         slug = path.parent.name
         source = path.read_text()
-        if "@preprocessor less" not in source:
+        if not re.search(r"(?m)^@preprocessor\s+less\s*$", source):
             print(f"SKIP {slug}: not a LESS userstyle")
             continue
         if "https://userstyles.catppuccin.com/lib/" not in source:
